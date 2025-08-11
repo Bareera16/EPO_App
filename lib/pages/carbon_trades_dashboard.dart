@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:epo_design/widgets/buy_credits_dialog.dart';
+import 'package:epo_design/widgets/sell_credits_dialog.dart';
 
 class CarbonTradesDashboard extends StatefulWidget {
   const CarbonTradesDashboard({super.key});
@@ -196,31 +198,31 @@ class _CarbonTradesDashboardState extends State<CarbonTradesDashboard> {
           }
         },
         items: const [
-  BottomNavigationBarItem(
-    icon: Icon(Icons.home, color: Color(0xFF507d54)),
-    label: 'Home',
-  ),
-  BottomNavigationBarItem(
-    icon: Icon(Icons.shopping_cart, color: Color(0xFF507d54)),
-    label: 'Cart',
-  ),
-  BottomNavigationBarItem(
-    icon: Icon(Icons.currency_bitcoin, color: Color(0xFF507d54)),
-    label: 'Trades',
-  ),
-  BottomNavigationBarItem(
-    icon: Icon(Icons.sensors, color: Color(0xFF507d54)),
-    label: 'IoT',
-  ),
-],
-selectedItemColor: Color(0xFF507d54),
-unselectedItemColor: Color(0xFF507d54),
-backgroundColor: Colors.white,
-        selectedLabelStyle: TextStyle(
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home, color: Color(0xFF507d54)),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.shopping_cart, color: Color(0xFF507d54)),
+            label: 'Cart',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.currency_bitcoin, color: Color(0xFF507d54)),
+            label: 'Trades',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.sensors, color: Color(0xFF507d54)),
+            label: 'IoT',
+          ),
+        ],
+        selectedItemColor: const Color(0xFF507d54),
+        unselectedItemColor: const Color(0xFF507d54),
+        backgroundColor: Colors.white,
+        selectedLabelStyle: const TextStyle(
           color: Color(0xFF507d54),
           fontWeight: FontWeight.bold,
         ),
-        unselectedLabelStyle: TextStyle(
+        unselectedLabelStyle: const TextStyle(
           color: Color(0xFF507d54),
         ),
         type: BottomNavigationBarType.fixed,
@@ -274,29 +276,27 @@ backgroundColor: Colors.white,
   }
 
   Widget _buildPeriodButton(String text, int days) {
-  final isSelected = selectedPeriod == days;
-  return GestureDetector(
-    onTap: () => setState(() => selectedPeriod = days),
-    child: Container(
-      margin: const EdgeInsets.symmetric(horizontal: 4),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: isSelected ? const Color(0xFF507d54) : const Color(0xFF507d54).withOpacity(0.1), // Selected: 0xFF507d54, Unselected: lighter shade
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: const Color(0xFF507d54), // Border color set to 0xFF507d54
+    final isSelected = selectedPeriod == days;
+    return GestureDetector(
+      onTap: () => setState(() => selectedPeriod = days),
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: BoxDecoration(
+          color: isSelected ? const Color(0xFF507d54) : const Color(0xFF507d54).withOpacity(0.1),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: const Color(0xFF507d54)),
+        ),
+        child: Text(
+          text,
+          style: TextStyle(
+            color: isSelected ? Colors.white : Colors.black54,
+            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+          ),
         ),
       ),
-      child: Text(
-        text,
-        style: TextStyle(
-          color: isSelected ? Colors.white : Colors.black54, // White for selected, black54 for unselected
-          fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-        ),
-      ),
-    ),
-  );
-}
+    );
+  }
 
   LineChartData _mainChart() {
     return LineChartData(
@@ -319,7 +319,7 @@ backgroundColor: Colors.white,
             FlSpot(6, 4),
           ],
           isCurved: true,
-          color: Color(0xFF507d54),
+          color: const Color(0xFF507d54),
           barWidth: 3,
           isStrokeCapRound: true,
           dotData: FlDotData(show: false),
@@ -336,9 +336,7 @@ backgroundColor: Colors.white,
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12),
       decoration: const BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: Colors.black12), // Changed from Colors.white10
-        ),
+        border: Border(bottom: BorderSide(color: Colors.black12)),
       ),
       child: Row(
         children: [
@@ -361,14 +359,14 @@ backgroundColor: Colors.white,
                 Text(
                   '$type $amount',
                   style: const TextStyle(
-                    color: Colors.black, // Changed from Colors.white
+                    color: Colors.black,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 Text(
                   _formatDate(date),
                   style: const TextStyle(
-                    color: Colors.black45, // Changed from Colors.white54
+                    color: Colors.black45,
                     fontSize: 12,
                   ),
                 ),
@@ -378,7 +376,7 @@ backgroundColor: Colors.white,
           Text(
             value,
             style: TextStyle(
-              color: isBuy ? const Color(0xFF507d54) : Colors.red, // Updated buy color to 0xFF507d54
+              color: isBuy ? const Color(0xFF507d54) : Colors.red,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -390,7 +388,11 @@ backgroundColor: Colors.white,
   Widget _buildActionButton(String text, IconData icon, Color color) {
     return ElevatedButton(
       onPressed: () {
-        // Implement buy/sell action
+        if (text == 'Sell Credits') {
+          showDialog(context: context, builder: (_) => const SellCreditsDialog());
+        } else if (text == 'Buy Credits') {
+          showDialog(context: context, builder: (_) => const BuyCreditsDialog());
+        }
       },
       style: ElevatedButton.styleFrom(
         backgroundColor: color.withOpacity(0.1),
